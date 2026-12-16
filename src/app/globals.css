@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #060A10;
+  --color-obsidian-soft: #0B0F17;
+  --color-surface: #0F1623;
+  --color-surface-elevated: #151E30;
+  --color-gold: #F6EBD7;
+  --color-gold-muted: #D5C6AC;
+  --color-gold-deep: #C9A063;
+  --color-indigo-kota: #6366F1;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #060A10;
+  color: #F8FAFC;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle selection styling in KOTA Gold */
+::selection {
+  background-color: rgba(246, 235, 215, 0.22);
+  color: #F6EBD7;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060A10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(246, 235, 215, 0.35);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glass surfaces matching KOTA Web */
+.kota-glass {
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(11, 15, 23, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kota-card-gold {
+  background: linear-gradient(155deg, rgba(246, 235, 215, 0.06) 0%, rgba(15, 22, 35, 0.92) 55%, rgba(99, 102, 241, 0.06) 100%);
+  border: 1px solid rgba(246, 235, 215, 0.18);
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(380%);
+    opacity: 0;
+  }
+}
+
+.animate-scanline {
+  animation: scanline 2.8s ease-in-out infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.4s linear infinite;
+}

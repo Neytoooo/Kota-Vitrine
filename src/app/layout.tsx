@@ -12,7 +12,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://kota-vitrine.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "KOTA — L'ERP BTP Nouvelle Génération | Devis IA, Factur-X, Chantiers & Mobile",
   description:
     "Pilotez votre entreprise du bâtiment de la visite chantier à la facture encaissée. Devis IA Gemini depuis photo ou email, workflows collaboratifs, signature SHA-256 + OTP, PV de réception, Factur-X EN 16931 et application mobile terrain.",
@@ -37,6 +41,22 @@ export const metadata: Metadata = {
       "Chiffrez 3× plus vite grâce à l'IA, automatisez vos chantiers par graphe collaboratif, facturez en Factur-X EN 16931 et connectez vos équipes terrain avec KOTA Mobile.",
     type: "website",
     locale: "fr_FR",
+    url: SITE_URL,
+    images: [
+      {
+        url: "/screenshots/kota-web-login.png",
+        width: 1440,
+        height: 900,
+        alt: "KOTA ERP BTP — Interface Web & Mobile",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KOTA — ERP BTP Nouvelle Génération",
+    description:
+      "Devis IA Gemini, Signature SHA-256 + OTP, Factur-X EN 16931, Workflows chantier & KOTA Mobile.",
+    images: ["/screenshots/kota-web-login.png"],
   },
 };
 

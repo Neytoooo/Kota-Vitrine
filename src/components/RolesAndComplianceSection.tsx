@@ -19,97 +19,115 @@ export default function RolesAndComplianceSection() {
   const [selectedRoleId, setSelectedRoleId] = useState(RBAC_ROLES[0].id);
   const selectedRole = RBAC_ROLES.find((r) => r.id === selectedRoleId) || RBAC_ROLES[0];
 
+  const renderAccessBadge = (level: "edit" | "read" | "none") => {
+    if (level === "edit") {
+      return (
+        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+          <Pencil className="h-3 w-3" />
+          Édition
+        </span>
+      );
+    }
+    if (level === "read") {
+      return (
+        <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-semibold text-sky-300">
+          <Eye className="h-3 w-3" />
+          Lecture
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.04] border border-white/10 px-2 py-0.5 text-[11px] text-slate-500">
+        <X className="h-3 w-3" />
+        Masqué
+      </span>
+    );
+  };
+
   return (
-    <section id="conformite" className="relative z-10 py-20 sm:py-28 px-4 space-y-24">
-      {/* 1. CONFORMITÉ BTP & RÉFORME 2026 */}
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-emerald-300">
-            <Scale className="h-3.5 w-3.5" />
-            Conformité France &amp; BTP 2026
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Pensé pour le cadre légal{" "}
-            <span className="bg-gradient-to-r from-emerald-300 to-[#F6EBD7] bg-clip-text text-transparent">
-              du bâtiment en France.
+    <section id="conformite" className="relative z-10 scroll-mt-20 py-16 sm:py-24 border-t border-white/[0.06]">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 space-y-12">
+        {/* LEFT-ALIGNED EDITORIAL HEADER */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end text-left">
+          <div className="lg:col-span-7">
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-300">
+              03 / Conformité 2026 &amp; Gouvernance
             </span>
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-400">
-            Facturation électronique 2026, TVA réduite rénovation, preuves de signature et
-            comptabilité : KOTA sécurise votre conformité dès aujourd&apos;hui.
+            <h2 className="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.1]">
+              Conforme au cadre légal BTP,{" "}
+              <span className="bg-gradient-to-r from-emerald-300 to-[#F6EBD7] bg-clip-text text-transparent">
+                cloisonné par rôle métier.
+              </span>
+            </h2>
+          </div>
+          <p className="lg:col-span-5 text-sm text-slate-400 leading-relaxed">
+            Facturation électronique Factur-X EN 16931, preuves cryptographiques de signature,
+            isolation PostgreSQL Multi-Tenant et contrôle d&apos;accès strict pour protéger vos
+            marges.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 4-COLUMN ARCHITECTURAL COMPLIANCE STRIP */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-3xl border border-white/[0.08] bg-[#0B101B]/85 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] overflow-hidden text-left">
           {[
             {
-              icon: <FileCheck2 className="h-5 w-5" />,
+              icon: <FileCheck2 className="h-4 w-4" />,
               tag: "Norme Européenne",
-              title: "Factur-X EN 16931 Natif",
-              desc: "PDF/A-3 embarquant le fichier XML factur-x.xml avec codes unités BTP UN/ECE (m², ml, m³, h, j) et score de conformité temps réel.",
+              title: "Factur-X EN 16931",
+              desc: "PDF/A-3 + factur-x.xml embarqué, unités UN/ECE BTP et score de conformité temps réel.",
             },
             {
-              icon: <ShieldCheck className="h-5 w-5" />,
+              icon: <ShieldCheck className="h-4 w-4" />,
               tag: "Valeur Probante",
               title: "Signature SHA-256 + OTP",
-              desc: "Empreinte cryptographique des devis et PV de réception, code OTP 6 chiffres par email, horodatage IP et incrustation PDF.",
+              desc: "Empreinte canonique des devis & PV, code OTP 6 chiffres email et horodatage IP.",
             },
             {
-              icon: <Scale className="h-5 w-5" />,
+              icon: <Scale className="h-4 w-4" />,
               tag: "Fiscalité BTP",
               title: "CERFA TVA & Export FEC",
-              desc: "Ventilation multi-TVA (5,5%, 10%, 20%), attestations TVA réduite, assurance décennale, autoliquidation et journaux FEC / CSV.",
+              desc: "Ventilation multi-TVA (5,5 / 10 / 20 %), décennale, autoliquidation et journaux FEC.",
             },
             {
-              icon: <Lock className="h-5 w-5" />,
+              icon: <Lock className="h-4 w-4" />,
               tag: "Isolation Totale",
               title: "Multi-Tenant RLS Strict",
-              desc: "Base PostgreSQL cloisonnée par company_id (Row Level Security), whitelist administrateur et authentification sécurisée.",
+              desc: "Données cloisonnées par company_id dans PostgreSQL et liste blanche administrateur.",
             },
           ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-3xl border border-white/[0.08] bg-[#0B101B]/90 p-6 flex flex-col justify-between hover:border-emerald-400/35 transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-                    {item.icon}
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                    {item.tag}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-base font-bold text-white">{item.title}</h3>
-                <p className="mt-2 text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+            <div key={item.title} className="p-5 sm:p-6">
+              <div className="flex items-center justify-between">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                  {item.icon}
+                </span>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  {item.tag}
+                </span>
               </div>
+              <h3 className="mt-4 text-sm font-bold text-white">{item.title}</h3>
+              <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* 2. INTERACTIVE 6-ROLE RBAC & ORGANIGRAMME */}
-      <div className="mx-auto max-w-7xl">
-        <div className="rounded-[32px] border border-white/[0.09] bg-[#0B101B]/90 p-6 sm:p-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-white/[0.08]">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#F6EBD7]/20 bg-[#F6EBD7]/10 px-3 py-1 text-xs font-mono uppercase tracking-widest text-[#F6EBD7]">
-                <Users className="h-3.5 w-3.5" />
-                Organigramme Interactif &amp; 6 Rôles RBAC
-              </span>
-              <h3 className="mt-3 text-2xl sm:text-4xl font-extrabold text-white">
-                Chaque métier accède à son périmètre exact.
-              </h3>
+        {/* ASYMMETRIC SPLIT: 6-ROLE RBAC (7 cols) + AVANT / AVEC KOTA (5 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* LEFT: INTERACTIVE 6-ROLE RBAC MATRIX */}
+          <div className="lg:col-span-7 rounded-3xl border border-white/[0.09] bg-[#0B101B]/90 p-6 sm:p-7 text-left space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#F6EBD7]">
+                  <Users className="h-3.5 w-3.5" />
+                  Organigramme &amp; 6 Rôles RBAC
+                </span>
+                <h3 className="mt-1 text-xl font-bold text-white">
+                  Chaque collaborateur voit uniquement son périmètre.
+                </h3>
+              </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-              Protégez vos marges et votre trésorerie tout en donnant de l&apos;autonomie à vos
-              conducteurs de travaux, métreurs et chefs de chantier.
-            </p>
-          </div>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Role Selector */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+            {/* Role Selector Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {RBAC_ROLES.map((role) => {
                 const active = role.id === selectedRole.id;
                 return (
@@ -117,138 +135,125 @@ export default function RolesAndComplianceSection() {
                     key={role.id}
                     type="button"
                     onClick={() => setSelectedRoleId(role.id)}
-                    className={`rounded-2xl border px-4 py-3.5 text-left transition-all cursor-pointer flex items-center justify-between ${
+                    className={`rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
                       active
-                        ? "border-[#F6EBD7]/40 bg-[#151E30] shadow-lg"
-                        : "border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05]"
+                        ? "border-[#F6EBD7]/40 bg-[#151F33] text-white"
+                        : "border-white/[0.07] bg-white/[0.02] text-slate-400 hover:bg-white/[0.05] hover:text-slate-200"
                     }`}
                   >
-                    <div>
-                      <p className="text-sm font-bold text-white">{role.label}</p>
-                      <p className="text-[11px] font-mono text-slate-400">{role.department}</p>
-                    </div>
-                    <span
-                      className={`h-2.5 w-2.5 rounded-full ${
-                        active ? "bg-[#F6EBD7]" : "bg-white/15"
-                      }`}
-                    />
+                    <p className="text-xs font-bold leading-tight">{role.label}</p>
+                    <p className="mt-0.5 text-[10px] font-mono text-slate-400">
+                      {role.department}
+                    </p>
                   </button>
                 );
               })}
             </div>
 
-            {/* Selected Role Permission Card */}
-            <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#070B12] p-6 space-y-5">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-indigo-300">
-                  Pôle · {selectedRole.department}
+            {/* Selected Role Permissions Detail */}
+            <div className="rounded-2xl border border-white/[0.08] bg-[#070B12] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#D5C6AC]">
+                    Pôle {selectedRole.department}
+                  </span>
+                  <h4 className="text-base font-bold text-white">{selectedRole.label}</h4>
+                </div>
+                <span className="rounded-full border border-indigo-400/25 bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-mono text-indigo-300">
+                  Accès appliqué Web &amp; Mobile
                 </span>
-                <h4 className="mt-1 text-2xl font-bold text-white">{selectedRole.label}</h4>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  {selectedRole.summary}
-                </p>
               </div>
+              <p className="text-xs text-slate-400 leading-relaxed">{selectedRole.summary}</p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {[
-                  {
-                    label: "CA global & Trésorerie entreprise",
-                    state: selectedRole.permissions.financials ? "allowed" : "denied",
-                  },
-                  {
-                    label: "Déboursé sec & Marges nettes",
-                    state: selectedRole.permissions.margins ? "allowed" : "denied",
-                  },
-                  {
-                    label: "Module Devis & Chiffrage IA",
-                    state: selectedRole.permissions.devis,
-                  },
-                  {
-                    label: "Factures, Situations & Factur-X",
-                    state: selectedRole.permissions.factures,
-                  },
-                  {
-                    label: "Chantiers, Planning, Kanban & Dépôt Photos",
-                    state: selectedRole.permissions.chantiers ? "allowed" : "denied",
-                  },
-                  {
-                    label: "Paramètres légaux, Abonnement & Whitelist",
-                    state: selectedRole.permissions.admin ? "allowed" : "denied",
-                  },
-                ].map((perm) => (
-                  <div
-                    key={perm.label}
-                    className="rounded-2xl border border-white/[0.07] bg-[#0F1623] p-3.5 flex items-center justify-between gap-3"
-                  >
-                    <span className="text-xs font-medium text-slate-200">{perm.label}</span>
-                    {perm.state === "allowed" || perm.state === "edit" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 whitespace-nowrap">
-                        {perm.state === "edit" ? (
-                          <Pencil className="h-3 w-3" />
-                        ) : (
-                          <Check className="h-3 w-3" />
-                        )}
-                        {perm.state === "edit" ? "Édition" : "Autorisé"}
-                      </span>
-                    ) : perm.state === "read" ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300 whitespace-nowrap">
-                        <Eye className="h-3 w-3" />
-                        Lecture
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-slate-500 whitespace-nowrap">
-                        <X className="h-3 w-3" />
-                        Masqué
-                      </span>
-                    )}
-                  </div>
-                ))}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/[0.06] text-xs">
+                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <p className="text-[10px] text-slate-400 mb-1.5">CA &amp; Trésorerie</p>
+                  {selectedRole.permissions.financials ? (
+                    <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
+                      <Check className="h-3.5 w-3.5" /> Visible
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-slate-500">
+                      <Lock className="h-3.5 w-3.5" /> Confidentiel
+                    </span>
+                  )}
+                </div>
+
+                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <p className="text-[10px] text-slate-400 mb-1.5">Marges &amp; Déboursés</p>
+                  {selectedRole.permissions.margins ? (
+                    <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
+                      <Check className="h-3.5 w-3.5" /> Visible
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-slate-500">
+                      <Lock className="h-3.5 w-3.5" /> Masqué
+                    </span>
+                  )}
+                </div>
+
+                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <p className="text-[10px] text-slate-400 mb-1.5">Chantiers &amp; Photos</p>
+                  <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
+                    <Check className="h-3.5 w-3.5" /> Actif
+                  </span>
+                </div>
+
+                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <p className="text-[10px] text-slate-400 mb-1.5">Devis &amp; Chiffrage</p>
+                  {renderAccessBadge(selectedRole.permissions.devis)}
+                </div>
+
+                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <p className="text-[10px] text-slate-400 mb-1.5">Factures &amp; FEC</p>
+                  {renderAccessBadge(selectedRole.permissions.factures)}
+                </div>
+
+                <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <p className="text-[10px] text-slate-400 mb-1.5">Admin &amp; Abonnement</p>
+                  {selectedRole.permissions.admin ? (
+                    <span className="inline-flex items-center gap-1 text-[#F6EBD7] font-semibold">
+                      <Check className="h-3.5 w-3.5" /> Complet
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-slate-500">
+                      <X className="h-3.5 w-3.5" /> Réservé
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* 3. COMPARATEUR AVANT / APRÈS KOTA */}
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs font-mono uppercase tracking-widest text-slate-300">
-            <ArrowRightLeft className="h-3.5 w-3.5 text-[#F6EBD7]" />
-            Pourquoi migrer vers KOTA ?
-          </span>
-          <h3 className="mt-4 text-2xl sm:text-4xl font-extrabold text-white">
-            L&apos;alternative moderne aux tableurs Excel et aux ERP vieillissants.
-          </h3>
-        </div>
-
-        <div className="mt-10 overflow-hidden rounded-3xl border border-white/[0.1] bg-[#0B101B]/90">
-          <div className="grid grid-cols-1 md:grid-cols-12 border-b border-white/[0.08] bg-[#111827]/90 px-6 py-4 text-xs font-mono uppercase tracking-wider">
-            <div className="md:col-span-3 text-slate-400">Enjeu BTP</div>
-            <div className="md:col-span-4 text-rose-300/90 mt-1 md:mt-0">
-              Excel / Logiciels anciens
+          {/* RIGHT: AVANT VS AVEC KOTA */}
+          <div className="lg:col-span-5 rounded-3xl border border-white/[0.09] bg-[#0B101B]/90 p-6 sm:p-7 text-left space-y-4">
+            <div className="border-b border-white/[0.08] pb-4">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-indigo-300">
+                <ArrowRightLeft className="h-3.5 w-3.5" />
+                Avant / Avec KOTA
+              </span>
+              <h3 className="mt-1 text-xl font-bold text-white">
+                Pourquoi quitter Excel &amp; WhatsApp.
+              </h3>
             </div>
-            <div className="md:col-span-5 text-[#F6EBD7] mt-1 md:mt-0">
-              Avec KOTA (Web + Mobile)
-            </div>
-          </div>
 
-          <div className="divide-y divide-white/[0.06]">
-            {COMPARISON_ROWS.map((row) => (
-              <div
-                key={row.criterion}
-                className="grid grid-cols-1 md:grid-cols-12 gap-3 px-6 py-4.5 items-center hover:bg-white/[0.02] transition-colors"
-              >
-                <div className="md:col-span-3 text-sm font-bold text-white">{row.criterion}</div>
-                <div className="md:col-span-4 flex items-start gap-2 text-xs text-slate-400">
-                  <X className="h-4 w-4 text-rose-400/80 flex-shrink-0 mt-0.5" />
-                  <span>{row.legacy}</span>
+            <div className="space-y-3">
+              {COMPARISON_ROWS.slice(0, 5).map((row) => (
+                <div
+                  key={row.criterion}
+                  className="rounded-2xl border border-white/[0.06] bg-[#070B12]/90 p-3.5 space-y-1.5"
+                >
+                  <p className="text-xs font-bold text-white">{row.criterion}</p>
+                  <p className="text-[11px] text-slate-500 line-through decoration-rose-500/40">
+                    {row.legacy}
+                  </p>
+                  <p className="text-[11px] text-emerald-300 font-medium flex items-start gap-1.5">
+                    <Check className="h-3.5 w-3.5 flex-shrink-0 mt-0.5" />
+                    <span>{row.kota}</span>
+                  </p>
                 </div>
-                <div className="md:col-span-5 flex items-start gap-2 text-xs text-slate-100 font-medium">
-                  <Check className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <span>{row.kota}</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

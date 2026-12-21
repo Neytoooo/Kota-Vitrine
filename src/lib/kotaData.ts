@@ -227,6 +227,97 @@ export const ALL_FEATURE_MODULES: FeatureModule[] = [
   },
 ];
 
+export interface AppScreenshotItem {
+  id: string;
+  platform: "web" | "mobile";
+  badge: string;
+  title: string;
+  description: string;
+  src: string;
+  alt: string;
+  highlights: string[];
+}
+
+export const APP_SCREENSHOTS: AppScreenshotItem[] = [
+  {
+    id: "mobile-planning",
+    platform: "mobile",
+    badge: "KOTA Mobile · Terrain",
+    title: "Planning 7 jours & GPS natif",
+    description:
+      "Vue journalière des interventions chantier avec horaires, adresse cliquable GPS (Google Maps / Waze / Apple Maps), consignes terrain et changement de statut en 1 tap.",
+    src: "/screenshots/kota-mobile-planning.png",
+    alt: "Capture réelle de l'écran Planning de KOTA Mobile avec interventions BTP et boutons GPS",
+    highlights: ["Bandes 7 jours", "Lancement GPS 1-tap", "Mode hors-ligne résilient"],
+  },
+  {
+    id: "mobile-devis-ia",
+    platform: "mobile",
+    badge: "KOTA Mobile · Gemini Vision",
+    title: "Devis Photo IA depuis le chantier",
+    description:
+      "Photographiez votre carnet de métrés manuscrit ou dictez vos travaux : l'IA Gemini 2.5 Flash identifie les surfaces et ouvrages pour créer le devis directement sur KOTA Web.",
+    src: "/screenshots/kota-mobile-devis-ia.png",
+    alt: "Capture réelle de l'écran Devis Photo IA dans KOTA Mobile",
+    highlights: ["Appareil photo & Galerie", "Matching catalogue BTP", "Synchro Web instantanée"],
+  },
+  {
+    id: "mobile-depot",
+    platform: "mobile",
+    badge: "KOTA Mobile · Galerie BTP",
+    title: "Dépôt Photos classé par devis",
+    description:
+      "Classez vos clichés terrain dans les 6 catégories métier (Constat, Avant travaux, En cours, Réception, Relevé technique, Autre) et rattachez-les à une référence devis.",
+    src: "/screenshots/kota-mobile-depot.png",
+    alt: "Capture réelle de l'écran Dépôt Photos de KOTA Mobile avec les 6 catégories BTP",
+    highlights: ["6 catégories métier", "Liaison auto DEV-2026", "Transfert HD vers le bureau"],
+  },
+  {
+    id: "mobile-login",
+    platform: "mobile",
+    badge: "KOTA Mobile · Sécurité",
+    title: "Connexion unifiée Google & Multi-Tenant",
+    description:
+      "Les équipes terrain utilisent les mêmes identifiants que KOTA Web avec isolation stricte des données par entreprise (JWT + RLS) et accès hors-ligne.",
+    src: "/screenshots/kota-mobile-login.png",
+    alt: "Capture réelle de l'écran de connexion KOTA Mobile",
+    highlights: ["Google OAuth natif", "Isolation entreprise", "Accès hors-ligne"],
+  },
+  {
+    id: "mobile-settings",
+    platform: "mobile",
+    badge: "KOTA Mobile · Cloud",
+    title: "Supervision liaison KOTA Cloud",
+    description:
+      "Contrôle en un coup d'œil de la synchronisation Wi-Fi/5G avec KOTA Web et statut en temps réel des services IA, Dépôt Photos et Planning.",
+    src: "/screenshots/kota-mobile-settings.png",
+    alt: "Capture réelle de l'écran Réglages et Services KOTA Cloud dans KOTA Mobile",
+    highlights: ["Reconnexion auto", "Services IA & Cloud", "Zéro configuration manuelle"],
+  },
+  {
+    id: "web-login",
+    platform: "web",
+    badge: "KOTA Web · Portail SaaS",
+    title: "Portail d'accès KOTA Web Multi-Entreprise",
+    description:
+      "Interface sombre haute lisibilité avec grille architecturale interactive, authentification Google OAuth ou email professionnel et isolation PostgreSQL RLS par société.",
+    src: "/screenshots/kota-web-login.png",
+    alt: "Capture réelle de la page de connexion KOTA Web SaaS",
+    highlights: ["Design Obsidian & Or", "SSO Google OAuth", "Multi-Tenant étanche"],
+  },
+  {
+    id: "web-signup",
+    platform: "web",
+    badge: "KOTA Web · Onboarding",
+    title: "Création d'espace & Essai gratuit 14 jours",
+    description:
+      "Parcours autonome en 3 étapes rapides : compte dirigeant, profil société BTP et validation email par code OTP 6 chiffres — sans carte bancaire requise.",
+    src: "/screenshots/kota-web-signup.png",
+    alt: "Capture réelle de la page d'inscription autonome KOTA Web avec essai 14 jours",
+    highlights: ["Prêt en 2 minutes", "Validation OTP Resend", "14 jours gratuits sans CB"],
+  },
+];
+
 export interface RbacRoleInfo {
   id: string;
   label: string;
@@ -336,59 +427,75 @@ export const RBAC_ROLES: RbacRoleInfo[] = [
 ];
 
 export interface PricingPlan {
-  id: string;
+  id: "artisan" | "pme" | "entreprise";
+  level: string;
   name: string;
+  targetAudience: string;
   tagline: string;
   priceMonthly: number;
   priceAnnual: number;
+  annualSavingsEur: number;
   maxUsers: string;
   highlighted?: boolean;
   badge?: string;
+  ctaLabel: string;
   features: string[];
 }
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
     id: "artisan",
+    level: "Niveau 1 · Essentiel",
     name: "Artisan Solo",
-    tagline: "Idéal pour un artisan indépendant ou micro-entreprise BTP",
+    targetAudience: "Indépendants & micro-entreprises (1–2 pers.)",
+    tagline: "Tout pour chiffrer vite, faire signer à distance et facturer en règle en 2026.",
     priceMonthly: 39,
     priceAnnual: 31,
+    annualSavingsEur: 96,
     maxUsers: "Jusqu'à 2 utilisateurs inclus",
+    ctaLabel: "Démarrer Artisan Solo",
     features: [
       "Devis & factures illimités (aperçu PDF temps réel)",
       "Devis IA Gemini depuis email & photo de notes",
       "Signature électronique SHA-256 + code OTP",
       "Factur-X EN 16931, attestations TVA réduite & export FEC/CSV",
       "CRM Clients & Bibliothèque d'ouvrages BTP pré-remplie",
-      "Jusqu'à 2 utilisateurs inclus",
+      "Jusqu'à 2 utilisateurs inclus · Support email",
     ],
   },
   {
     id: "pme",
+    level: "Niveau 2 · Croissance",
     name: "PME BTP",
-    tagline: "Pour piloter vos équipes terrain, vos chantiers et votre trésorerie",
+    targetAudience: "Entreprises du bâtiment en croissance (3–10 pers.)",
+    tagline: "Connectez votre bureau et vos équipes terrain avec workflows et KOTA Mobile.",
     priceMonthly: 79,
     priceAnnual: 63,
+    annualSavingsEur: 192,
     maxUsers: "Jusqu'à 10 collaborateurs inclus",
     highlighted: true,
     badge: "Le plus choisi",
+    ctaLabel: "Choisir PME BTP (14j offerts)",
     features: [
       "Tout Artisan Solo + Situations de travaux, Acomptes & Avoirs",
       "Suivi de chantier en graphe collaboratif & automatisations DAG",
-      "Portail de suivi client public & PV de réception signé",
+      "Portail de suivi client public HMAC & PV de réception signé",
       "Application KOTA Mobile (Planning GPS, Dépôt Photos, Devis IA)",
-      "Organigramme interactif, Kanban & relances auto post-RDV",
+      "Organigramme interactif, Kanban & relances auto post-RDV 48h",
       "Permissions strictes par rôle (6 rôles RBAC) jusqu'à 10 collaborateurs",
     ],
   },
   {
     id: "entreprise",
+    level: "Niveau 3 · Structure",
     name: "Entreprise",
-    tagline: "Multi-équipes, conducteurs de travaux et volume élevé",
+    targetAudience: "Multi-équipes & conducteurs de travaux (10–50 pers.)",
+    tagline: "Pilotage financier multi-chantiers, stockage illimité et accompagnement dédié.",
     priceMonthly: 149,
     priceAnnual: 119,
+    annualSavingsEur: 360,
     maxUsers: "Jusqu'à 50 collaborateurs inclus",
+    ctaLabel: "Déployer Entreprise",
     features: [
       "Tout PME BTP sans limite de chantiers ni de stockage photos",
       "Jusqu'à 50 collaborateurs & hiérarchie multi-niveaux",
@@ -396,6 +503,149 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Import assisté de vos bases clients & articles (Excel / Batigest)",
       "Support prioritaire & onboarding dédié avec votre équipe",
       "Export comptable avancé & accompagnement migration",
+    ],
+  },
+];
+
+export interface PricingComparisonRow {
+  label: string;
+  artisan: string | boolean;
+  pme: string | boolean;
+  entreprise: string | boolean;
+}
+
+export interface PricingComparisonGroup {
+  category: string;
+  rows: PricingComparisonRow[];
+}
+
+export const PRICING_COMPARISON_GROUPS: PricingComparisonGroup[] = [
+  {
+    category: "Commercial, Devis IA & Signature",
+    rows: [
+      {
+        label: "Devis & factures illimités (PDF temps réel + 3 presets)",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Devis IA Gemini (depuis email client ou photo terrain)",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Signature électronique SHA-256 + vérification OTP 6 chiffres",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "PV de réception électronique avec gestion des réserves",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Relances automatiques post-RDV (alerte 48h sans devis)",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+    ],
+  },
+  {
+    category: "Facturation BTP & Conformité 2026",
+    rows: [
+      {
+        label: "Standard Factur-X EN 16931 (PDF/A-3 + XML) & attestations TVA",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Exports comptables FEC & CSV pour expert-comptable",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Situations de travaux (% avancement), acomptes & avoirs",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Suivi de rentabilité réelle (dépenses vs devis) multi-chantiers",
+        artisan: "Basique",
+        pme: "Par chantier",
+        entreprise: "Multi-équipes",
+      },
+    ],
+  },
+  {
+    category: "Chantiers, Workflow & KOTA Mobile",
+    rows: [
+      {
+        label: "Bibliothèque d'ouvrages composés, stocks & import Excel/CSV",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Moteur Workflow DAG collaboratif (16 étapes + Si/Sinon)",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Portail de suivi client public sécurisé HMAC-SHA256",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "App KOTA Mobile (Planning GPS, Devis Photo IA, Dépôt Photos)",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Stockage photos chantier & nombre de chantiers actifs",
+        artisan: "Standard",
+        pme: "Étendu",
+        entreprise: "Illimité",
+      },
+    ],
+  },
+  {
+    category: "Équipe, Sécurité RBAC & Accompagnement",
+    rows: [
+      {
+        label: "Collaborateurs inclus dans l'abonnement",
+        artisan: "Jusqu'à 2",
+        pme: "Jusqu'à 10",
+        entreprise: "Jusqu'à 50",
+      },
+      {
+        label: "Organigramme interactif & 6 rôles métier RBAC stricts",
+        artisan: false,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Isolation Multi-Tenant PostgreSQL RLS & recherche Ctrl+K",
+        artisan: true,
+        pme: true,
+        entreprise: true,
+      },
+      {
+        label: "Import assisté Batigest / Excel & onboarding d'équipe dédié",
+        artisan: "Autonome",
+        pme: "Guidé",
+        entreprise: "Dédié + Prioritaire",
+      },
     ],
   },
 ];

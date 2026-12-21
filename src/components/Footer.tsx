@@ -3,9 +3,9 @@ import { KOTA_APP_URL, KOTA_LOGIN_URL, KOTA_SIGNUP_URL } from "@/lib/kotaData";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/[0.08] bg-[#05080E]/95 pt-14 pb-10 px-4">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.07]">
+    <footer className="relative z-10 border-t border-white/[0.08] bg-[#05080E]/95 pt-14 pb-10">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.07] text-left">
           {/* Brand */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
@@ -36,32 +36,32 @@ export default function Footer() {
           {/* Product */}
           <div className="md:col-span-2 space-y-2.5 text-xs">
             <p className="font-mono uppercase tracking-wider text-[#F6EBD7] font-semibold">
-              Produit
+              Navigation
             </p>
             <ul className="space-y-2 text-slate-400">
-              <li>
-                <a href="#demo-video" className="hover:text-white transition-colors">
-                  Démo vidéo
-                </a>
-              </li>
               <li>
                 <a href="#fonctionnalites" className="hover:text-white transition-colors">
                   12 Modules BTP
                 </a>
               </li>
               <li>
-                <a href="#workflow" className="hover:text-white transition-colors">
-                  Workflow &amp; Portail Client
+                <a href="#ecrans" className="hover:text-white transition-colors">
+                  KOTA Web &amp; Mobile
                 </a>
               </li>
               <li>
-                <a href="#mobile" className="hover:text-white transition-colors">
-                  KOTA Mobile
+                <a href="#conformite" className="hover:text-white transition-colors">
+                  Conformité &amp; RBAC
                 </a>
               </li>
               <li>
                 <a href="#tarifs" className="hover:text-white transition-colors">
-                  Tarifs
+                  Plan de vente (3 niveaux)
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-white transition-colors">
+                  ROI &amp; FAQ
                 </a>
               </li>
             </ul>
@@ -91,16 +91,6 @@ export default function Footer() {
                   className="hover:text-white transition-colors"
                 >
                   Connexion espace client
-                </a>
-              </li>
-              <li>
-                <a href="#conformite" className="hover:text-white transition-colors">
-                  Conformité Factur-X 2026
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="hover:text-white transition-colors">
-                  FAQ
                 </a>
               </li>
             </ul>

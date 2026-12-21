@@ -4,10 +4,8 @@ import { useState } from "react";
 import InteractiveDotGrid from "@/components/InteractiveDotGrid";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import ProductVideoTour from "@/components/ProductVideoTour";
 import FeaturesExplorer from "@/components/FeaturesExplorer";
-import WorkflowShowcase from "@/components/WorkflowShowcase";
-import MobileAppSection from "@/components/MobileAppSection";
+import AppScreenshotsGallery from "@/components/AppScreenshotsGallery";
 import RolesAndComplianceSection from "@/components/RolesAndComplianceSection";
 import PricingAndFaq from "@/components/PricingAndFaq";
 import Footer from "@/components/Footer";
@@ -22,10 +20,8 @@ export default function LandingPageClient() {
       <Navbar onOpenDemo={() => setDemoOpen(true)} />
       <main>
         <HeroSection onOpenDemo={() => setDemoOpen(true)} />
-        <ProductVideoTour />
         <FeaturesExplorer />
-        <WorkflowShowcase />
-        <MobileAppSection />
+        <AppScreenshotsGallery />
         <RolesAndComplianceSection />
         <PricingAndFaq onOpenDemo={() => setDemoOpen(true)} />
       </main>

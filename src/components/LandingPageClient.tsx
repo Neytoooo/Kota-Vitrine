@@ -6,23 +6,29 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import FeaturesExplorer from "@/components/FeaturesExplorer";
 import AppScreenshotsGallery from "@/components/AppScreenshotsGallery";
-import RolesAndComplianceSection from "@/components/RolesAndComplianceSection";
 import PricingAndFaq from "@/components/PricingAndFaq";
 import Footer from "@/components/Footer";
 import DemoModal from "@/components/DemoModal";
 
 export default function LandingPageClient() {
   const [demoOpen, setDemoOpen] = useState(false);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
 
   return (
     <div className="relative min-h-screen bg-[#060A10] text-slate-100 selection:bg-[#F6EBD7]/20 selection:text-[#F6EBD7]">
       <InteractiveDotGrid />
       <Navbar onOpenDemo={() => setDemoOpen(true)} />
       <main>
-        <HeroSection onOpenDemo={() => setDemoOpen(true)} />
-        <FeaturesExplorer />
-        <AppScreenshotsGallery />
-        <RolesAndComplianceSection />
+        <HeroSection
+          onOpenDemo={() => setDemoOpen(true)}
+          onOpenLightbox={setLightboxId}
+        />
+        <FeaturesExplorer onOpenLightbox={setLightboxId} />
+        <AppScreenshotsGallery
+          lightboxId={lightboxId}
+          onOpenLightbox={setLightboxId}
+          onCloseLightbox={() => setLightboxId(null)}
+        />
         <PricingAndFaq onOpenDemo={() => setDemoOpen(true)} />
       </main>
       <Footer />

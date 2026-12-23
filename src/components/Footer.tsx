@@ -3,8 +3,8 @@ import { KOTA_APP_URL, KOTA_LOGIN_URL, KOTA_SIGNUP_URL } from "@/lib/kotaData";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/[0.08] bg-[#05080E]/95 pt-14 pb-10">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+    <footer className="relative z-10 border-t border-white/[0.08] bg-[#05080E] pt-14 pb-10">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.07] text-left">
           {/* Brand */}
           <div className="md:col-span-5 space-y-4">
@@ -28,40 +28,37 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
-              L&apos;ERP BTP nouvelle génération : Devis IA Gemini, Signature SHA-256 + OTP,
-              Factur-X EN 16931, Workflows visuels collaboratifs et KOTA Mobile terrain.
+              Logiciel de gestion BTP : devis avec aperçu PDF, suivi de
+              chantier, facturation Factur-X EN 16931 et application mobile
+              terrain.
             </p>
           </div>
 
-          {/* Product */}
+          {/* Navigation */}
           <div className="md:col-span-2 space-y-2.5 text-xs">
             <p className="font-mono uppercase tracking-wider text-[#F6EBD7] font-semibold">
               Navigation
             </p>
             <ul className="space-y-2 text-slate-400">
               <li>
-                <a href="#fonctionnalites" className="hover:text-white transition-colors">
-                  12 Modules BTP
+                <a
+                  href="#fonctionnement"
+                  className="hover:text-white transition-colors"
+                >
+                  Fonctionnement
                 </a>
               </li>
               <li>
-                <a href="#ecrans" className="hover:text-white transition-colors">
-                  KOTA Web &amp; Mobile
-                </a>
-              </li>
-              <li>
-                <a href="#conformite" className="hover:text-white transition-colors">
-                  Conformité &amp; RBAC
-                </a>
-              </li>
-              <li>
-                <a href="#tarifs" className="hover:text-white transition-colors">
-                  Plan de vente (3 niveaux)
+                <a
+                  href="#tarifs"
+                  className="hover:text-white transition-colors"
+                >
+                  Tarifs
                 </a>
               </li>
               <li>
                 <a href="#faq" className="hover:text-white transition-colors">
-                  ROI &amp; FAQ
+                  FAQ
                 </a>
               </li>
             </ul>
@@ -70,7 +67,7 @@ export default function Footer() {
           {/* Access */}
           <div className="md:col-span-2 space-y-2.5 text-xs">
             <p className="font-mono uppercase tracking-wider text-[#F6EBD7] font-semibold">
-              Accès SaaS
+              Accès
             </p>
             <ul className="space-y-2 text-slate-400">
               <li>
@@ -99,7 +96,7 @@ export default function Footer() {
           {/* Legal */}
           <div className="md:col-span-3 space-y-2.5 text-xs">
             <p className="font-mono uppercase tracking-wider text-[#F6EBD7] font-semibold">
-              Conformité &amp; Légal
+              Légal
             </p>
             <ul className="space-y-2 text-slate-400">
               <li>
@@ -137,9 +134,12 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} KOTA — Technology &amp; Design. Tous droits réservés.</p>
+          <p>
+            © {new Date().getFullYear()} KOTA · Technology &amp; Design. Tous
+            droits réservés.
+          </p>
           <p className="font-mono text-[11px] text-slate-500">
-            Factur-X EN 16931 · SHA-256 + OTP · Multi-Tenant RLS
+            Factur-X EN 16931 · Signature SHA-256 + OTP
           </p>
         </div>
       </div>

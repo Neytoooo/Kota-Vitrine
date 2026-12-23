@@ -17,11 +17,11 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "KOTA — L'ERP BTP Nouvelle Génération | Devis IA, Factur-X, Chantiers & Mobile",
+  title: "KOTA | Logiciel de gestion BTP : Devis, Chantiers, Factur-X et Mobile",
   description:
-    "Pilotez votre entreprise du bâtiment de la visite chantier à la facture encaissée. Devis IA Gemini depuis photo ou email, workflows collaboratifs, signature SHA-256 + OTP, PV de réception, Factur-X EN 16931 et application mobile terrain.",
+    "Pilotez votre entreprise du bâtiment du premier devis à la facture encaissée. Éditeur de devis avec aperçu PDF, workflow chantier, signature SHA-256 + OTP, Factur-X EN 16931 et application KOTA Mobile.",
   keywords: [
-    "ERP BTP",
+    "logiciel gestion BTP",
     "logiciel devis bâtiment",
     "devis IA BTP",
     "Factur-X EN 16931",
@@ -36,27 +36,27 @@ export const metadata: Metadata = {
     apple: "/brand/kota-symbol.png",
   },
   openGraph: {
-    title: "KOTA — Technology & Design | ERP BTP Nouvelle Génération",
+    title: "KOTA | Logiciel de gestion BTP : Devis, Chantiers et Factur-X",
     description:
-      "Chiffrez 3× plus vite grâce à l'IA, automatisez vos chantiers par graphe collaboratif, facturez en Factur-X EN 16931 et connectez vos équipes terrain avec KOTA Mobile.",
+      "Chiffrez avec aperçu PDF en direct, suivez chaque étape du chantier, facturez au format Factur-X EN 16931 et reliez vos équipes terrain avec KOTA Mobile.",
     type: "website",
     locale: "fr_FR",
     url: SITE_URL,
     images: [
       {
-        url: "/screenshots/kota-web-login.png",
-        width: 1440,
-        height: 900,
-        alt: "KOTA ERP BTP — Interface Web & Mobile",
+        url: "/screenshots/kota-web-devis-editor.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "Éditeur de devis KOTA Web avec aperçu PDF en temps réel",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "KOTA — ERP BTP Nouvelle Génération",
+    title: "KOTA | Logiciel de gestion BTP : Devis, Chantiers et Factur-X",
     description:
-      "Devis IA Gemini, Signature SHA-256 + OTP, Factur-X EN 16931, Workflows chantier & KOTA Mobile.",
-    images: ["/screenshots/kota-web-login.png"],
+      "Éditeur de devis PDF, workflow chantier, signature SHA-256 + OTP, Factur-X EN 16931 et KOTA Mobile.",
+    images: ["/screenshots/kota-web-devis-editor.jpg"],
   },
 };
 

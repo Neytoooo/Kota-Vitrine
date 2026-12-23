@@ -1,0 +1,4 @@
+# Fichiers locaux ignorés par Git à copier dans chaque nouveau worktree Orca
+.env
+.env.local
+.env.development.local

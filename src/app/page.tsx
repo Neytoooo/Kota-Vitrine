@@ -10,11 +10,11 @@ export default function HomePage() {
     operatingSystem: "Web, iOS, Android",
     inLanguage: "fr-FR",
     description:
-      "Plateforme SaaS tout-en-un pour artisans et PME du bâtiment : Devis IA Gemini, Factur-X EN 16931, Signature électronique SHA-256 + OTP, Workflow chantier DAG et KOTA Mobile terrain.",
+      "Logiciel de gestion BTP pour artisans et PME du bâtiment : éditeur de devis avec aperçu PDF, workflow de chantier, signature électronique SHA-256 + OTP, Factur-X EN 16931 et application KOTA Mobile.",
     offers: PRICING_PLANS.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
-      description: plan.tagline,
+      description: plan.audience,
       price: plan.priceMonthly,
       priceCurrency: "EUR",
       billingIncrement: "P1M",

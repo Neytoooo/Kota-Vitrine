@@ -26,13 +26,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle selection styling in KOTA Gold */
 ::selection {
   background-color: rgba(246, 235, 215, 0.22);
   color: #F6EBD7;
 }
 
-/* Custom thin dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -60,46 +58,17 @@ body {
   scrollbar-width: none;
 }
 
-/* Glass surfaces matching KOTA Web */
-.kota-glass {
-  background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(11, 15, 23, 0.92) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.kota-card-gold {
-  background: linear-gradient(155deg, rgba(246, 235, 215, 0.06) 0%, rgba(15, 22, 35, 0.92) 55%, rgba(99, 102, 241, 0.06) 100%);
-  border: 1px solid rgba(246, 235, 215, 0.18);
-}
-
-@keyframes scanline {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  20% {
-    opacity: 0.9;
-  }
-  80% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(380%);
-    opacity: 0;
-  }
-}
 
-.animate-scanline {
-  animation: scanline 2.8s ease-in-out infinite;
-}
-
-@keyframes dashFlow {
-  to {
-    stroke-dashoffset: -28;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-.animate-dash-flow {
-  animation: dashFlow 1.4s linear infinite;
 }

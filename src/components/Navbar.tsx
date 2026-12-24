@@ -11,6 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: "Fonctionnement", href: "#fonctionnement" },
+  { label: "Comparatif", href: "#comparatif" },
   { label: "Tarifs", href: "#tarifs" },
   { label: "Questions", href: "#faq" },
 ];

@@ -256,3 +256,117 @@ export const FAQ_ITEMS = [
       "Non. Vous créez votre espace en 2 minutes sans carte bancaire et testez librement. Les abonnements sont sans engagement et résiliables en un clic.",
   },
 ];
+
+export interface ComparisonCell {
+  text: string;
+  check?: boolean;
+}
+
+export interface ComparisonRow {
+  criterion: string;
+  kota: ComparisonCell;
+  obat: ComparisonCell;
+  graneet: ComparisonCell;
+  batigest: ComparisonCell;
+}
+
+export const COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    criterion: "Entreprises visées",
+    kota: {
+      text: "Artisans et PME du bâtiment, 1 à 50 personnes",
+      check: true,
+    },
+    obat: { text: "Artisans et petites structures" },
+    graneet: { text: "PME BTP structurées (2 à 100 M€ de CA)" },
+    batigest: { text: "Artisans et PME du bâtiment" },
+  },
+  {
+    criterion: "Périmètre",
+    kota: {
+      text: "Devis, facturation, workflow visuel de chantier, CRM, planning, dépôt photos et bibliothèque d'ouvrages",
+      check: true,
+    },
+    obat: {
+      text: "Devis, factures, situations de travaux, bibliothèque de prix, planning",
+    },
+    graneet: {
+      text: "Devis déboursé sec, appels d'offres, achats OCR, situations et marges",
+    },
+    batigest: {
+      text: "Devis, commandes, bons de livraison, factures, suivi de chantier",
+    },
+  },
+  {
+    criterion: "Devis assisté par IA",
+    kota: {
+      text: "Devis généré par IA depuis un email client ou une photo de notes prise sur chantier",
+      check: true,
+    },
+    obat: { text: "Devis vocal par IA proposé", check: true },
+    graneet: { text: "Assistant IA orienté pilotage de données" },
+    batigest: { text: "Non mis en avant dans l'offre standard" },
+  },
+  {
+    criterion: "Workflow & suivi client",
+    kota: {
+      text: "Graphe visuel automatisé de chantier, lien de suivi client et PV de réception signé (OTP)",
+      check: true,
+    },
+    obat: { text: "Suivi commercial classique, sans graphe automatisé" },
+    graneet: { text: "Suivi financier interne orienté DAF et conducteurs" },
+    batigest: { text: "ERP classique à paramétrer, sans portail visuel dédié" },
+  },
+  {
+    criterion: "App mobile terrain",
+    kota: {
+      text: "App KOTA Mobile intégrée (planning GPS, dépôt photos classées, devis photo IA)",
+      check: true,
+    },
+    obat: { text: "App mobile intégrée", check: true },
+    graneet: { text: "App mobile intégrée", check: true },
+    batigest: { text: "Via application complémentaire Sage e-chantier (Alobees)" },
+  },
+  {
+    criterion: "Factur-X & conformité",
+    kota: {
+      text: "Factur-X EN 16931 natif (PDF + XML), signature SHA-256 + OTP et exports FEC / CSV",
+      check: true,
+    },
+    obat: {
+      text: "Facturation électronique via partenaires, exports comptables",
+      check: true,
+    },
+    graneet: {
+      text: "Facturation électronique (partenaire Pennylane) et exports comptables",
+      check: true,
+    },
+    batigest: { text: "Écosystème Sage, liaisons et modules selon licence" },
+  },
+  {
+    criterion: "Idéal pour",
+    kota: {
+      text: "Une entreprise BTP qui veut un outil rapide, moderne et complet du chiffrage au chantier",
+      check: true,
+    },
+    obat: {
+      text: "Une petite structure centrée sur devis et facturation simples",
+    },
+    graneet: {
+      text: "Une PME structurée qui veut professionnaliser son contrôle financier",
+    },
+    batigest: {
+      text: "Une entreprise déjà équipée de l'écosystème ERP Sage",
+    },
+  },
+  {
+    criterion: "Tarification",
+    kota: {
+      text: "Transparente dès 31 € HT/mois, essai gratuit 14 jours sans CB",
+      check: true,
+    },
+    obat: { text: "Env. 32 à 129 € HT/mois selon offre" },
+    graneet: { text: "Sur devis, selon chiffre d'affaires" },
+    batigest: { text: "Env. 31 à 102 € HT/mois (+ modules selon options)" },
+  },
+];

@@ -5,6 +5,7 @@ import InteractiveDotGrid from "@/components/InteractiveDotGrid";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import FeaturesExplorer from "@/components/FeaturesExplorer";
+import CompetitorComparison from "@/components/CompetitorComparison";
 import AppScreenshotsGallery from "@/components/AppScreenshotsGallery";
 import PricingAndFaq from "@/components/PricingAndFaq";
 import Footer from "@/components/Footer";
@@ -24,6 +25,7 @@ export default function LandingPageClient() {
           onOpenLightbox={setLightboxId}
         />
         <FeaturesExplorer onOpenLightbox={setLightboxId} />
+        <CompetitorComparison />
         <AppScreenshotsGallery
           lightboxId={lightboxId}
           onOpenLightbox={setLightboxId}
